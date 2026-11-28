@@ -2,10 +2,11 @@
 import { DatePipe } from '@angular/common';
 import { Alert } from '../../../models/alert.model';
 import { SeverityBadge } from '../severity-badge/severity-badge';
+import { TimeAgoPipe } from '../../pipes/time-ago-pipe';
 
 @Component({
   selector: 'app-alert-card',
-  imports: [DatePipe, SeverityBadge],
+  imports: [DatePipe, SeverityBadge, TimeAgoPipe],
   templateUrl: './alert-card.html',
   styleUrl: './alert-card.css',
 })
