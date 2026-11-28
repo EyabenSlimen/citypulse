@@ -1,6 +1,7 @@
+/** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ['./src/**/*.{html,ts}'],
   darkMode: 'class',
+  content: ['./src/**/*.{html,ts}'],
   theme: {
     extend: {
       colors: {
@@ -12,6 +13,16 @@ module.exports = {
       fontFamily: {
         title: ['Poppins', 'sans-serif'],
         body: ['Inter', 'sans-serif'],
+      },
+      keyframes: {
+        'fade-up': { from: { opacity: 0, transform: 'translateY(24px)' }, to: { opacity: 1, transform: 'none' } },
+        float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
+        marquee: { to: { transform: 'translateX(-50%)' } },
+      },
+      animation: {
+        'fade-up': 'fade-up .6s ease-out both',
+        float: 'float 4s ease-in-out infinite',
+        marquee: 'marquee 25s linear infinite',
       },
     },
   },
