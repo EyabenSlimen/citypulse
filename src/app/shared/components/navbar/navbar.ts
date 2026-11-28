@@ -1,7 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ThemeService } from '../../../core/services/theme';
-
 @Component({
   selector: 'app-navbar',
   imports: [RouterLink, RouterLinkActive],

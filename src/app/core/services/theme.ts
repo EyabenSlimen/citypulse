@@ -1,31 +1,20 @@
-import { inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { Shop } from '../../models/shop';
-import { environment } from '../../../environments/environment';
+import { Injectable, signal } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
-export class ShopService {
-  private http = inject(HttpClient);
-  private url = `${environment.apiUrl}/shops`;
+export class ThemeService {
+  isDark = signal(localStorage.getItem('theme') === 'dark');
 
-  getAll(): Observable<Shop[]> {
-    return this.http.get<Shop[]>(this.url);
+  constructor() {
+    this.apply();
   }
 
-  getById(id: number): Observable<Shop> {
-    return this.http.get<Shop>(`${this.url}/${id}`);
+  toggle() {
+    this.isDark.update((v) => !v);
+    localStorage.setItem('theme', this.isDark() ? 'dark' : 'light');
+    this.apply();
   }
 
-  create(shop: Omit<Shop, 'id'>): Observable<Shop> {
-    return this.http.post<Shop>(this.url, shop);
-  }
-
-  update(shop: Shop): Observable<Shop> {
-    return this.http.put<Shop>(`${this.url}/${shop.id}`, shop);
-  }
-
-  delete(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.url}/${id}`);
+  private apply() {
+    document.documentElement.classList.toggle('dark', this.isDark());
   }
 }
