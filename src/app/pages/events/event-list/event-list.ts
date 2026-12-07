@@ -1,11 +1,12 @@
 ﻿import { Component, OnInit, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { EventService } from '../../../core/services/event.service';
 import { EventCard } from '../../../shared/components/event-card/event-card';
 import { Event } from '../../../models/event.model';
 
 @Component({
   selector: 'app-event-list',
-  imports: [EventCard],
+  imports: [EventCard, RouterLink],
   templateUrl: './event-list.html',
   styleUrl: './event-list.css',
 })
@@ -36,3 +37,4 @@ export class EventList implements OnInit {
     });
   }
 }
+
