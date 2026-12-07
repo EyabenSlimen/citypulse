@@ -1,6 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../../core/services/auth';
 import { ThemeService } from '../../../core/services/theme';
+
 @Component({
   selector: 'app-navbar',
   imports: [RouterLink, RouterLinkActive],
@@ -33,7 +35,17 @@ import { ThemeService } from '../../../core/services/theme';
               }
             </svg>
           </button>
-          <a routerLink="/login" class="hidden sm:block rounded-full bg-turquoise px-4 py-2 text-sm font-semibold text-night hover:brightness-110 transition">Connexion</a>
+
+          @if (auth.isLoggedIn()) {
+            <span class="hidden lg:block text-sm text-night/70 dark:text-cream/70">{{ auth.user()?.name }}</span>
+            <button (click)="auth.logout()"
+                    class="hidden sm:block rounded-full border border-night/15 dark:border-white/15 px-4 py-2 text-sm font-semibold text-night dark:text-cream hover:bg-night/5 dark:hover:bg-white/10 transition">
+              Déconnexion
+            </button>
+          } @else {
+            <a routerLink="/login" class="hidden sm:block rounded-full bg-turquoise px-4 py-2 text-sm font-semibold text-night hover:brightness-110 transition">Connexion</a>
+          }
+
           <button (click)="open.set(!open())" aria-label="Menu" class="md:hidden p-2 text-night dark:text-cream">
             <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <path d="M4 7h16M4 12h16M4 17h16" />
@@ -47,7 +59,13 @@ import { ThemeService } from '../../../core/services/theme';
           @for (l of links; track l.path) {
             <li><a [routerLink]="l.path" (click)="open.set(false)" class="block">{{ l.label }}</a></li>
           }
-          <li><a routerLink="/login" (click)="open.set(false)" class="block text-turquoise font-semibold">Connexion</a></li>
+          <li>
+            @if (auth.isLoggedIn()) {
+              <button (click)="auth.logout(); open.set(false)" class="block text-turquoise font-semibold">Déconnexion</button>
+            } @else {
+              <a routerLink="/login" (click)="open.set(false)" class="block text-turquoise font-semibold">Connexion</a>
+            }
+          </li>
         </ul>
       }
     </header>
@@ -55,6 +73,7 @@ import { ThemeService } from '../../../core/services/theme';
 })
 export class Navbar {
   theme = inject(ThemeService);
+  auth = inject(AuthService);
   open = signal(false);
   links = [
     { path: '/', label: 'Accueil' },

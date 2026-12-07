@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth';
 import { FieldError } from '../../shared/components/field-error';
 
@@ -31,6 +31,7 @@ import { FieldError } from '../../shared/components/field-error';
 export class Login {
   private auth = inject(AuthService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   error = signal('');
 
   form = inject(FormBuilder).nonNullable.group({
@@ -42,7 +43,9 @@ export class Login {
     if (this.form.invalid) return this.form.markAllAsTouched();
     const { email, password } = this.form.getRawValue();
     this.auth.login(email, password).subscribe((u) =>
-      u ? this.router.navigateByUrl('/') : this.error.set('Email ou mot de passe incorrect'),
+      u
+        ? this.router.navigateByUrl(this.route.snapshot.queryParamMap.get('returnUrl') ?? '/')
+        : this.error.set('Email ou mot de passe incorrect'),
     );
   }
 }
