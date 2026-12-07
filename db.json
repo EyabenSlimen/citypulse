@@ -2,5 +2,8 @@
   "shops": [
     { "id": 1, "name": "Boulangerie Le Fournil", "category": "Boulangerie", "address": "12 rue Centrale", "openTime": "07:00", "closeTime": "20:00", "phone": "0102030405", "image": "https://picsum.photos/seed/shop1/600/400", "onDuty": false, "description": "Pain frais chaque matin." },
     { "id": 2, "name": "Pharmacie du Port", "category": "Pharmacie", "address": "3 quai Nord", "openTime": "08:00", "closeTime": "23:00", "phone": "0102030406", "image": "https://picsum.photos/seed/shop2/600/400", "onDuty": true, "description": "Pharmacie de garde." }
-  ]
+  ],
+  "users": [
+  { "id": 1, "name": "Admin", "email": "admin@citypulse.tn", "password": "Admin123", "role": "admin" }
+]
 }
