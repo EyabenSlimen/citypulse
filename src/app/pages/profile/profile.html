@@ -1,0 +1,126 @@
+<section class="mx-auto max-w-5xl space-y-7 px-4 py-8">
+  <header class="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0F172A] p-6 text-cream shadow-lg sm:p-9">
+    <div class="pointer-events-none absolute -right-14 -top-20 h-64 w-64 rounded-full border border-white/10" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -right-1 -top-7 h-40 w-40 rounded-full border border-white/10" aria-hidden="true"></div>
+    @if (user(); as account) {
+      <div class="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-5">
+          <div class="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#2DD4BF]/15 text-2xl font-bold text-[#2DD4BF] ring-1 ring-[#2DD4BF]/30">
+            {{ initials() }}
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[.18em] text-[#2DD4BF]">Espace personnel</p>
+            <h1 class="mt-1 font-title text-3xl font-semibold tracking-tight sm:text-4xl">{{ account.name }}</h1>
+            <p class="mt-1 text-sm text-slate-300">{{ account.email }}</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200">
+            {{ account.role === 'admin' ? 'Administrateur' : 'Membre CityPulse' }}
+          </span>
+          <button type="button" (click)="startEditing()" [disabled]="editing()" class="min-h-10 rounded-xl bg-[#F59E0B] px-4 py-2 text-sm font-semibold text-[#0F172A] transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] disabled:opacity-50">
+            Modifier mon profil
+          </button>
+        </div>
+      </div>
+    }
+  </header>
+
+  @if (message()) {
+    <p class="rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-300" role="status">{{ message() }}</p>
+  }
+  @if (error()) {
+    <p class="rounded-xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-300" role="alert">{{ error() }}</p>
+  }
+
+  @if (user(); as account) {
+    <div class="grid gap-6 lg:grid-cols-[1.2fr_.8fr]">
+      <section class="glass rounded-2xl p-6 sm:p-7">
+        <div class="flex items-start justify-between gap-4 border-b border-night/10 pb-5 dark:border-white/10">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[.16em] text-teal-700 dark:text-[#2DD4BF]">Mes informations</p>
+            <h2 class="mt-1 font-title text-2xl font-semibold text-night dark:text-cream">{{ editing() ? 'Modifier mes coordonnées' : 'Profil du compte' }}</h2>
+          </div>
+          @if (!editing()) {
+            <button type="button" (click)="startEditing()" class="rounded-lg border border-night/15 px-3 py-2 text-sm font-medium text-night transition hover:border-turquoise hover:text-teal-700 dark:border-white/15 dark:text-cream dark:hover:text-[#2DD4BF]">Modifier</button>
+          }
+        </div>
+
+        @if (editing()) {
+          <form [formGroup]="form" (ngSubmit)="save()" class="mt-5 space-y-5">
+            <div>
+              <label for="profile-name" class="mb-1.5 block text-sm font-medium text-night dark:text-slate-200">Nom complet</label>
+              <input id="profile-name" formControlName="name" autocomplete="name" class="input" />
+              @if (form.controls.name.touched && form.controls.name.invalid) {
+                <p class="mt-1 text-xs text-red-600 dark:text-red-300">Saisissez un nom d’au moins deux caractères.</p>
+              }
+            </div>
+            <div>
+              <label for="profile-email" class="mb-1.5 block text-sm font-medium text-night dark:text-slate-200">Adresse e-mail</label>
+              <input id="profile-email" [value]="account.email" type="email" disabled class="input cursor-not-allowed opacity-60" />
+              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">L’adresse e-mail ne peut pas être modifiée ici.</p>
+            </div>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="profile-phone" class="mb-1.5 block text-sm font-medium text-night dark:text-slate-200">Téléphone</label>
+                <input id="profile-phone" formControlName="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="8 chiffres" class="input" />
+                @if (form.controls.phone.touched && form.controls.phone.invalid) {
+                  <p class="mt-1 text-xs text-red-600 dark:text-red-300">Le numéro doit contenir 8 chiffres.</p>
+                }
+              </div>
+              <div>
+                <label for="profile-birthdate" class="mb-1.5 block text-sm font-medium text-night dark:text-slate-200">Date de naissance</label>
+                <input id="profile-birthdate" formControlName="birthDate" type="date" class="input" />
+              </div>
+            </div>
+            <div>
+              <label for="profile-district" class="mb-1.5 block text-sm font-medium text-night dark:text-slate-200">Quartier</label>
+              <select id="profile-district" formControlName="district" class="input">
+                <option value="">Choisir un quartier</option>
+                @for (district of districts; track district) {
+                  <option [value]="district">{{ district }}</option>
+                }
+              </select>
+            </div>
+            <fieldset formGroupName="notifs" class="space-y-3 rounded-xl border border-night/10 p-4 dark:border-white/10">
+              <legend class="px-1 text-sm font-semibold text-night dark:text-slate-200">Mes notifications</legend>
+              <label class="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300"><input type="checkbox" formControlName="alerts" class="h-4 w-4 accent-teal-500" />Alertes de quartier</label>
+              <label class="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300"><input type="checkbox" formControlName="events" class="h-4 w-4 accent-teal-500" />Nouveaux événements</label>
+              <label class="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300"><input type="checkbox" formControlName="shops" class="h-4 w-4 accent-teal-500" />Commerces et pharmacies de garde</label>
+            </fieldset>
+            <div class="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:justify-end">
+              <button type="button" (click)="cancelEditing()" class="min-h-11 rounded-xl border border-night/15 px-5 py-2.5 text-sm font-semibold text-night transition hover:bg-night/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] dark:border-white/15 dark:text-cream dark:hover:bg-white/5">Annuler</button>
+              <button type="submit" [disabled]="form.invalid || saving()" class="min-h-11 rounded-xl bg-[#F59E0B] px-5 py-2.5 text-sm font-semibold text-[#0F172A] transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] disabled:cursor-not-allowed disabled:opacity-50">{{ saving() ? 'Enregistrement...' : 'Enregistrer' }}</button>
+            </div>
+          </form>
+        } @else {
+          <dl class="mt-5 grid gap-5 sm:grid-cols-2">
+            <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Nom complet</dt><dd class="mt-1 font-medium text-night dark:text-cream">{{ account.name }}</dd></div>
+            <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Adresse e-mail</dt><dd class="mt-1 break-all font-medium text-night dark:text-cream">{{ account.email }}</dd></div>
+            <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Téléphone</dt><dd class="mt-1 font-medium text-night dark:text-cream">{{ account.phone || 'À renseigner' }}</dd></div>
+            <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Quartier</dt><dd class="mt-1 font-medium text-night dark:text-cream">{{ account.district || 'À renseigner' }}</dd></div>
+            <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Date de naissance</dt><dd class="mt-1 font-medium text-night dark:text-cream">{{ account.birthDate ? (account.birthDate | date:'d MMMM y') : 'À renseigner' }}</dd></div>
+          </dl>
+        }
+      </section>
+
+      <aside class="space-y-6">
+        <section class="glass rounded-2xl p-6">
+          <p class="text-xs font-semibold uppercase tracking-[.16em] text-teal-700 dark:text-[#2DD4BF]">Préférences</p>
+          <h2 class="mt-1 font-title text-xl font-semibold text-night dark:text-cream">Ce qui vous intéresse</h2>
+          <ul class="mt-5 space-y-3 text-sm">
+            <li class="flex items-center justify-between gap-3"><span class="text-slate-600 dark:text-slate-300">Alertes de quartier</span><span [class]="account.notifs?.alerts ? 'text-emerald-600 dark:text-emerald-300' : 'text-slate-400'">{{ account.notifs?.alerts ? 'Activées' : 'Désactivées' }}</span></li>
+            <li class="flex items-center justify-between gap-3"><span class="text-slate-600 dark:text-slate-300">Nouveaux événements</span><span [class]="account.notifs?.events ? 'text-emerald-600 dark:text-emerald-300' : 'text-slate-400'">{{ account.notifs?.events ? 'Activées' : 'Désactivées' }}</span></li>
+            <li class="flex items-center justify-between gap-3"><span class="text-slate-600 dark:text-slate-300">Commerces de garde</span><span [class]="account.notifs?.shops ? 'text-emerald-600 dark:text-emerald-300' : 'text-slate-400'">{{ account.notifs?.shops ? 'Activées' : 'Désactivées' }}</span></li>
+          </ul>
+        </section>
+
+        <section class="rounded-2xl border border-[#2DD4BF]/20 bg-[#2DD4BF]/5 p-6">
+          <p class="text-xs font-semibold uppercase tracking-[.16em] text-teal-700 dark:text-[#2DD4BF]">Confidentialité</p>
+          <h2 class="mt-1 font-title text-xl font-semibold text-night dark:text-cream">Votre compte reste à vous</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Votre mot de passe n’est jamais affiché sur cette page. Vous pouvez modifier vos informations et préférences à tout moment.</p>
+        </section>
+      </aside>
+    </div>
+  }
+</section>

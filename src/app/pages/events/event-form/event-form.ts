@@ -1,4 +1,4 @@
-﻿import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { EventService } from '../../../core/services/event.service';
@@ -48,7 +48,7 @@ export class EventForm {
       category: value.category,
       date: new Date(value.date).toISOString(),
       location: value.location.trim(),
-      image: value.image || 'https://picsum.photos/seed/' + encodeURIComponent(value.title.trim()) + '/600/400',
+      image: value.image || '/images/events/default-event.jpg',
       participants: 0,
     };
 

@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { map, tap } from 'rxjs';
+import { map, tap, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { User } from '../../models/user';
+import { User } from '../../models/user.model';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -28,6 +28,14 @@ export class AuthService {
       .pipe(tap((u) => this.setUser(u)));
   }
 
+  updateProfile(changes: Pick<User, 'name' | 'phone' | 'district' | 'birthDate' | 'notifs'>) {
+    const current = this.user();
+    if (!current?.id) return throwError(() => new Error('Aucun profil connecté'));
+
+    return this.http.patch<User>(this.url + '/' + current.id, changes).pipe(
+      tap((updated) => this.setUser({ ...current, ...updated })),
+    );
+  }
   logout() {
     this.setUser(null);
     this.router.navigateByUrl('/');

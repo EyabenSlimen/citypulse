@@ -1,6 +1,7 @@
-﻿import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EventService } from '../../../core/services/event.service';
+import { EventParticipationService } from '../../../core/services/event-participation';
 import { EventCard } from '../../../shared/components/event-card/event-card';
 import { SearchBar } from '../../../shared/components/search-bar/search-bar';
 import { Event } from '../../../models/event.model';
@@ -13,10 +14,13 @@ import { Event } from '../../../models/event.model';
 })
 export class EventList implements OnInit {
   private eventService = inject(EventService);
+  private participation = inject(EventParticipationService);
 
   events = signal<Event[]>([]);
   loading = signal(true);
   error = signal('');
+  participationError = signal('');
+  participatedEventIds = signal<number[]>(this.participation.list());
 
   searchTerm = signal('');
   selectedCategory = signal('');
@@ -50,10 +54,24 @@ export class EventList implements OnInit {
     });
   }
 
+  hasParticipated(eventId: number): boolean {
+    return this.participatedEventIds().includes(eventId);
+  }
+
   onParticipate(event: Event): void {
+    if (!this.participation.mark(event.id)) return;
+
+    this.participatedEventIds.update((ids) => [...ids, event.id]);
+    this.participationError.set('');
+
     const updated = { ...event, participants: event.participants + 1 };
-    this.eventService.update(event.id, updated).subscribe((saved) => {
-      this.events.update((list) => list.map((e) => (e.id === saved.id ? saved : e)));
+    this.eventService.update(event.id, updated).subscribe({
+      next: (saved) => this.events.update((list) => list.map((e) => (e.id === saved.id ? saved : e))),
+      error: () => {
+        this.participation.unmark(event.id);
+        this.participatedEventIds.update((ids) => ids.filter((id) => id !== event.id));
+        this.participationError.set('La participation n’a pas pu être enregistrée. Réessayez.');
+      },
     });
   }
 }

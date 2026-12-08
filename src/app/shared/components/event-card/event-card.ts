@@ -1,4 +1,4 @@
-﻿import { Component, input, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Event } from '../../../models/event.model';
@@ -11,5 +11,6 @@ import { Event } from '../../../models/event.model';
 })
 export class EventCard {
   event = input.required<Event>();
+  participated = input(false);
   participate = output<Event>();
 }

@@ -47,6 +47,11 @@ import { StatusBadge } from '../../shared/components/status-badge';
       </div>
 
       <div class="glass animate-float rounded-3xl p-6">
+        <div class="relative mb-5 h-36 overflow-hidden rounded-2xl">
+          <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85" alt="Vue urbaine au crépuscule" loading="lazy" class="h-full w-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-night/75 via-night/10 to-transparent" aria-hidden="true"></div>
+          <p class="absolute bottom-3 left-4 text-sm font-semibold text-cream">La ville en mouvement</p>
+        </div>
         <div class="flex items-center justify-between">
           <span class="flex items-center gap-2 font-title text-lg font-semibold"><span appPulse="open"></span>En ce moment</span>
           <span class="font-title text-3xl font-bold text-gradient">{{ hhmm() }}</span>

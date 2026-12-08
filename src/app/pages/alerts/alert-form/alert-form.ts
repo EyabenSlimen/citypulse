@@ -1,4 +1,4 @@
-﻿import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AlertService } from '../../../core/services/alert.service';
@@ -20,16 +20,16 @@ export class AlertForm {
   serverError = signal('');
 
   types = [
-    { value: 'route', label: '🚧 Route bloquée' },
-    { value: 'travaux', label: '🛠️ Travaux' },
-    { value: 'accident', label: '💥 Accident' },
-    { value: 'eau', label: '💧 Coupure d\'eau' },
+    { value: 'route', label: 'Route bloquée' },
+    { value: 'travaux', label: 'Travaux' },
+    { value: 'accident', label: 'Accident' },
+    { value: 'eau', label: 'Coupure d\'eau' },
   ];
 
   severities = [
-    { value: 'faible', label: '🟢 Faible' },
-    { value: 'moyenne', label: '🟠 Moyenne' },
-    { value: 'urgente', label: '🔴 Urgente' },
+    { value: 'faible', label: 'Faible' },
+    { value: 'moyenne', label: 'Moyenne' },
+    { value: 'urgente', label: 'Urgente' },
   ];
 
   form = this.fb.nonNullable.group({

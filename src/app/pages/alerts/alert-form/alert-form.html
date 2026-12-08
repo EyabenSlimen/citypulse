@@ -1,42 +1,63 @@
-﻿<section class="min-h-screen bg-[#0F172A] px-4 py-10">
-  <div class="mx-auto max-w-xl">
-    <a routerLink="/alerts" class="text-sm text-[#2DD4BF] hover:underline">← Retour aux signalements</a>
+<section class="mx-auto max-w-xl space-y-6">
+  <!-- Lien de retour -->
+  <a
+    routerLink="/alerts"
+    class="inline-flex items-center gap-1.5 rounded-lg text-sm font-medium text-teal-700 transition duration-200 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] dark:text-[#2DD4BF]"
+  >
+    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <path d="m15 18-6-6 6-6" />
+    </svg>
+    Retour aux signalements
+  </a>
 
-    <form
-      [formGroup]="form"
-      (ngSubmit)="submit()"
-      class="mt-6 space-y-5 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-md"
-    >
-      <h1 class="font-['Poppins'] text-2xl font-bold text-white">🚨 Signaler un problème</h1>
+  <!-- Formulaire de signalement -->
+  <form
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+    class="space-y-5 rounded-2xl border border-night/10 bg-white/80 p-6 shadow-sm sm:p-8 dark:border-white/10 dark:bg-white/[0.03]"
+  >
+    <header class="space-y-1">
+      <h1 class="font-title text-2xl font-semibold text-night dark:text-cream">
+        Signaler un problème
+      </h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400">
+        Prévenez les habitants d'un incident dans votre quartier.
+      </p>
+    </header>
 
-      <!-- Titre -->
+    <!-- Titre -->
+    <div>
+      <label for="title" class="mb-1.5 block text-sm font-medium text-night dark:text-slate-200">
+        Titre
+      </label>
+      <input
+        id="title"
+        type="text"
+        formControlName="title"
+        placeholder="Ex : Route barrée rue des Lilas"
+        class="w-full rounded-xl border border-night/15 bg-white px-4 py-2.5 text-sm text-night outline-none transition duration-200 placeholder:text-slate-400 focus:border-[#2DD4BF] focus:ring-2 focus:ring-[#2DD4BF]/25 dark:border-white/15 dark:bg-[#0F172A]/70 dark:text-cream dark:placeholder:text-slate-500"
+      />
+      @if (f.title.touched && f.title.errors) {
+        <p class="mt-1.5 text-xs text-red-600 dark:text-red-300">
+          @if (f.title.errors['required']) { Le titre est obligatoire. }
+          @else if (f.title.errors['minlength']) { Minimum 5 caractères. }
+          @else if (f.title.errors['maxlength']) { Maximum 80 caractères. }
+          @else if (f.title.errors['blank']) { Le titre ne peut pas être vide. }
+          @else if (f.title.errors['forbiddenWord']) { Mot interdit : « {{ f.title.errors['forbiddenWord'].word }} ». }
+        </p>
+      }
+    </div>
+
+    <!-- Type et lieu -->
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
       <div>
-        <label for="title" class="mb-1 block text-sm font-medium text-slate-200">Titre</label>
-        <input
-          id="title"
-          type="text"
-          formControlName="title"
-          placeholder="Ex : Route barrée rue des Lilas"
-          class="w-full rounded-xl border border-white/20 bg-[#0F172A]/60 px-4 py-2 text-white outline-none transition focus:border-[#2DD4BF]"
-        />
-        @if (f.title.touched && f.title.errors) {
-          <p class="mt-1 text-xs text-red-300">
-            @if (f.title.errors['required']) { Le titre est obligatoire. }
-            @else if (f.title.errors['minlength']) { Minimum 5 caractères. }
-            @else if (f.title.errors['maxlength']) { Maximum 80 caractères. }
-            @else if (f.title.errors['blank']) { Le titre ne peut pas être vide. }
-            @else if (f.title.errors['forbiddenWord']) { Mot interdit : « {{ f.title.errors['forbiddenWord'].word }} ». }
-          </p>
-        }
-      </div>
-
-      <!-- Type -->
-      <div>
-        <label for="type" class="mb-1 block text-sm font-medium text-slate-200">Type de problème</label>
+        <label for="type" class="mb-1.5 block text-sm font-medium text-night dark:text-slate-200">
+          Type de problème
+        </label>
         <select
           id="type"
           formControlName="type"
-          class="w-full rounded-xl border border-white/20 bg-[#0F172A] px-4 py-2 text-white outline-none focus:border-[#2DD4BF]"
+          class="w-full rounded-xl border border-night/15 bg-white px-4 py-2.5 text-sm text-night outline-none transition duration-200 focus:border-[#2DD4BF] focus:ring-2 focus:ring-[#2DD4BF]/25 dark:border-white/15 dark:bg-[#0F172A] dark:text-cream"
         >
           <option value="" disabled>Choisir un type</option>
           @for (t of types; track t.value) {
@@ -44,75 +65,104 @@
           }
         </select>
         @if (f.type.touched && f.type.errors?.['required']) {
-          <p class="mt-1 text-xs text-red-300">Choisissez un type.</p>
+          <p class="mt-1.5 text-xs text-red-600 dark:text-red-300">Choisissez un type.</p>
         }
       </div>
 
-      <!-- Lieu -->
       <div>
-        <label for="location" class="mb-1 block text-sm font-medium text-slate-200">Lieu</label>
+        <label for="location" class="mb-1.5 block text-sm font-medium text-night dark:text-slate-200">
+          Lieu
+        </label>
         <input
           id="location"
           type="text"
           formControlName="location"
           placeholder="Ex : Avenue Jean Jaurès"
-          class="w-full rounded-xl border border-white/20 bg-[#0F172A]/60 px-4 py-2 text-white outline-none transition focus:border-[#2DD4BF]"
+          class="w-full rounded-xl border border-night/15 bg-white px-4 py-2.5 text-sm text-night outline-none transition duration-200 placeholder:text-slate-400 focus:border-[#2DD4BF] focus:ring-2 focus:ring-[#2DD4BF]/25 dark:border-white/15 dark:bg-[#0F172A]/70 dark:text-cream dark:placeholder:text-slate-500"
         />
         @if (f.location.touched && f.location.errors) {
-          <p class="mt-1 text-xs text-red-300">
+          <p class="mt-1.5 text-xs text-red-600 dark:text-red-300">
             @if (f.location.errors['required']) { Le lieu est obligatoire. }
             @else if (f.location.errors['minlength']) { Minimum 3 caractères. }
           </p>
         }
       </div>
+    </div>
 
-      <!-- Gravité -->
-      <fieldset>
-        <legend class="mb-2 text-sm font-medium text-slate-200">Gravité</legend>
-        <div class="flex flex-wrap gap-3">
-          @for (s of severities; track s.value) {
-            <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-white/20 px-3 py-2 text-sm text-white has-[:checked]:border-[#2DD4BF] has-[:checked]:bg-[#2DD4BF]/10">
-              <input type="radio" formControlName="severity" [value]="s.value" class="accent-[#2DD4BF]" />
-              {{ s.label }}
-            </label>
-          }
-        </div>
-      </fieldset>
-
-      <!-- Description -->
-      <div>
-        <label for="description" class="mb-1 block text-sm font-medium text-slate-200">Description</label>
-        <textarea
-          id="description"
-          rows="4"
-          formControlName="description"
-          placeholder="Décrivez le problème..."
-          class="w-full rounded-xl border border-white/20 bg-[#0F172A]/60 px-4 py-2 text-white outline-none transition focus:border-[#2DD4BF]"
-        ></textarea>
-        <div class="flex justify-between">
-          <p class="mt-1 text-xs text-red-300">
-            @if (f.description.touched && f.description.errors) {
-              @if (f.description.errors['required']) { La description est obligatoire. }
-              @else if (f.description.errors['minlength']) { Minimum 10 caractères. }
-              @else if (f.description.errors['maxlength']) { Maximum 300 caractères. }
-              @else if (f.description.errors['blank']) { La description ne peut pas être vide. }
+    <!-- Gravité -->
+    <fieldset>
+      <legend class="mb-2 text-sm font-medium text-night dark:text-slate-200">Gravité</legend>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        @for (s of severities; track s.value) {
+          <label
+            class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-night/15 bg-white px-3.5 py-2.5 text-sm font-medium text-night transition duration-200 focus-within:ring-2 focus-within:ring-[#2DD4BF] hover:border-night/30 has-[:checked]:border-[#2DD4BF] has-[:checked]:bg-[#2DD4BF]/10 dark:border-white/15 dark:bg-[#0F172A]/70 dark:text-cream dark:hover:border-white/30"
+          >
+            <input type="radio" formControlName="severity" [value]="s.value" class="sr-only" />
+            @switch (s.value) {
+              @case ('faible') {
+                <span class="h-2 w-2 rounded-full bg-emerald-500 dark:bg-emerald-400" aria-hidden="true"></span>
+              }
+              @case ('moyenne') {
+                <span class="h-2 w-2 rounded-full bg-[#F59E0B]" aria-hidden="true"></span>
+              }
+              @default {
+                <span class="h-2 w-2 rounded-full bg-red-500 dark:bg-red-400" aria-hidden="true"></span>
+              }
             }
-          </p>
-          <p class="mt-1 text-xs text-slate-400">{{ f.description.value.length }}/300</p>
-        </div>
+            <span>{{ s.label }}</span>
+          </label>
+        }
       </div>
+    </fieldset>
 
-      @if (serverError()) {
-        <p class="rounded-xl bg-red-500/20 p-3 text-sm text-red-300">{{ serverError() }}</p>
-      }
+    <!-- Description -->
+    <div>
+      <label for="description" class="mb-1.5 block text-sm font-medium text-night dark:text-slate-200">
+        Description
+      </label>
+      <textarea
+        id="description"
+        rows="4"
+        formControlName="description"
+        placeholder="Décrivez le problème..."
+        class="w-full rounded-xl border border-night/15 bg-white px-4 py-2.5 text-sm text-night outline-none transition duration-200 placeholder:text-slate-400 focus:border-[#2DD4BF] focus:ring-2 focus:ring-[#2DD4BF]/25 dark:border-white/15 dark:bg-[#0F172A]/70 dark:text-cream dark:placeholder:text-slate-500"
+      ></textarea>
+      <div class="mt-1.5 flex items-start justify-between gap-4">
+        <p class="text-xs text-red-600 dark:text-red-300">
+          @if (f.description.touched && f.description.errors) {
+            @if (f.description.errors['required']) { La description est obligatoire. }
+            @else if (f.description.errors['minlength']) { Minimum 10 caractères. }
+            @else if (f.description.errors['maxlength']) { Maximum 300 caractères. }
+            @else if (f.description.errors['blank']) { La description ne peut pas être vide. }
+          }
+        </p>
+        <p class="shrink-0 text-xs text-slate-500 dark:text-slate-400">
+          {{ f.description.value.length }}/300
+        </p>
+      </div>
+    </div>
 
-      <button
-        type="submit"
-        [disabled]="form.invalid || submitting()"
-        class="w-full rounded-xl bg-[#F59E0B] px-6 py-3 font-semibold text-[#0F172A] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+    <!-- Erreur serveur -->
+    @if (serverError()) {
+      <div
+        class="flex items-center gap-2.5 rounded-xl border border-red-500/25 bg-red-500/10 p-3 text-sm text-red-700 dark:text-red-300"
+        role="alert"
       >
-        {{ submitting() ? 'Envoi...' : 'Envoyer le signalement' }}
-      </button>
-    </form>
-  </div>
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 8v4M12 16h.01" />
+        </svg>
+        <span>{{ serverError() }}</span>
+      </div>
+    }
+
+    <!-- Bouton de soumission -->
+    <button
+      type="submit"
+      [disabled]="form.invalid || submitting()"
+      class="inline-flex w-full items-center justify-center rounded-xl bg-[#F59E0B] px-5 py-2.5 text-sm font-semibold text-[#0F172A] transition duration-200 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] disabled:cursor-not-allowed disabled:opacity-45"
+    >
+      {{ submitting() ? 'Envoi...' : 'Envoyer le signalement' }}
+    </button>
+  </form>
 </section>

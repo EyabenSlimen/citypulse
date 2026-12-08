@@ -1,4 +1,4 @@
-﻿import { Component, inject, input, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Alert } from '../../../models/alert.model';
 import { SeverityBadge } from '../severity-badge/severity-badge';
@@ -14,18 +14,18 @@ import { AuthService } from '../../../core/services/auth';
 export class AlertCard {
   alert = input.required<Alert>();
   remove = output<Alert>();
-  isAdmin = inject(AuthService).isAdmin; // AJOUTÉ
+  isAdmin = inject(AuthService).isAdmin;
 
   typeIcon(): string {
     switch (this.alert().type) {
       case 'route':
-        return '🚧';
+        return 'route';
       case 'travaux':
-        return '🛠️';
+        return 'travaux';
       case 'accident':
-        return '💥';
+        return 'accident';
       default:
-        return '💧';
+        return 'eau';
     }
   }
 }

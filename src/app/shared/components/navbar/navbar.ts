@@ -37,7 +37,7 @@ import { ThemeService } from '../../../core/services/theme';
           </button>
 
           @if (auth.isLoggedIn()) {
-            <span class="hidden lg:block text-sm text-night/70 dark:text-cream/70">{{ auth.user()?.name }}</span>
+            <a routerLink="/profile" aria-label="Mon profil" class="flex items-center gap-2 rounded-full border border-night/10 py-1 pl-1 pr-3 text-sm font-medium text-night transition hover:border-turquoise dark:border-white/10 dark:text-cream"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-turquoise/20 text-xs font-bold text-teal-800 dark:text-[#2DD4BF]">{{ auth.user()?.name?.charAt(0)?.toUpperCase() }}</span><span class="hidden lg:block">{{ auth.user()?.name }}</span></a>
             <button (click)="auth.logout()"
                     class="hidden sm:block rounded-full border border-night/15 dark:border-white/15 px-4 py-2 text-sm font-semibold text-night dark:text-cream hover:bg-night/5 dark:hover:bg-white/10 transition">
               Déconnexion
@@ -61,6 +61,7 @@ import { ThemeService } from '../../../core/services/theme';
           }
           <li>
             @if (auth.isLoggedIn()) {
+              <a routerLink="/profile" (click)="open.set(false)" class="block font-semibold text-turquoise">Mon profil</a>
               <button (click)="auth.logout(); open.set(false)" class="block text-turquoise font-semibold">Déconnexion</button>
             } @else {
               <a routerLink="/login" (click)="open.set(false)" class="block text-turquoise font-semibold">Connexion</a>

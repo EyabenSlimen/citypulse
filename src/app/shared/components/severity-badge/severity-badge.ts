@@ -1,4 +1,4 @@
-﻿import { Component, computed, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { AlertSeverity } from '../../../models/alert.model';
 
 @Component({
@@ -12,22 +12,22 @@ export class SeverityBadge {
   icon = computed(() => {
     switch (this.severity()) {
       case 'faible':
-        return '🟢';
+        return 'bg-emerald-500 dark:bg-emerald-400';
       case 'moyenne':
-        return '🟠';
+        return 'bg-[#F59E0B]';
       default:
-        return '🔴';
+        return 'bg-red-500 dark:bg-red-400';
     }
   });
 
   classes = computed(() => {
     switch (this.severity()) {
       case 'faible':
-        return 'bg-emerald-500/20 text-emerald-300';
+        return 'border border-[#286449]/30 bg-[#286449]/10 text-[#286449] dark:text-emerald-300';
       case 'moyenne':
-        return 'bg-[#F59E0B]/20 text-[#F59E0B]';
+        return 'border border-[#F59E0B]/30 bg-[#F59E0B]/10 text-[#8c6424] dark:text-[#F59E0B]';
       default:
-        return 'bg-red-500/20 text-red-300 animate-pulse';
+        return 'border border-[#a6403b]/30 bg-[#a6403b]/10 text-[#a6403b] dark:text-red-300 animate-pulse';
     }
   });
 }

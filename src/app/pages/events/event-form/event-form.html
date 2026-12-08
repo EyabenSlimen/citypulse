@@ -1,136 +1,26 @@
-﻿<section class="min-h-screen bg-[#0F172A] px-4 py-10">
-  <div class="mx-auto max-w-xl">
-    <a routerLink="/events" class="text-sm text-[#2DD4BF] hover:underline">← Retour aux événements</a>
+<section class="mx-auto max-w-2xl space-y-6">
+  <a routerLink="/events" class="inline-flex items-center gap-1.5 rounded-lg text-sm font-medium text-teal-700 transition hover:text-teal-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] dark:text-[#2DD4BF]">
+    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>Retour aux événements
+  </a>
 
-    <form
-      [formGroup]="form"
-      (ngSubmit)="submit()"
-      class="mt-6 space-y-5 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-md"
-    >
-      <h1 class="font-['Poppins'] text-2xl font-bold text-white">🎉 Ajouter un événement</h1>
+  <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-5 rounded-2xl border border-night/10 bg-white/80 p-6 shadow-sm sm:p-8 dark:border-white/10 dark:bg-white/[0.03]">
+    <header class="space-y-1 border-b border-night/10 pb-5 dark:border-white/10"><p class="text-xs font-semibold uppercase tracking-[.16em] text-teal-700 dark:text-[#2DD4BF]">Partager avec la ville</p><h1 class="font-title text-2xl font-semibold tracking-tight text-night dark:text-cream">Ajouter un événement</h1><p class="text-sm text-slate-600 dark:text-slate-400">Faites découvrir un rendez-vous aux habitants.</p></header>
 
-      <!-- Titre -->
-      <div>
-        <label for="title" class="mb-1 block text-sm font-medium text-slate-200">Titre</label>
-        <input
-          id="title"
-          type="text"
-          formControlName="title"
-          placeholder="Ex : Concert de printemps"
-          class="w-full rounded-xl border border-white/20 bg-[#0F172A]/60 px-4 py-2 text-white outline-none transition focus:border-[#2DD4BF]"
-        />
-        @if (f.title.touched && f.title.errors) {
-          <p class="mt-1 text-xs text-red-300">
-            @if (f.title.errors['required']) { Le titre est obligatoire. }
-            @else if (f.title.errors['minlength']) { Minimum 5 caractères. }
-            @else if (f.title.errors['maxlength']) { Maximum 80 caractères. }
-            @else if (f.title.errors['blank']) { Le titre ne peut pas être vide. }
-          </p>
-        }
-      </div>
+    <div><label for="title" class="mb-1.5 block text-sm font-medium text-night dark:text-slate-200">Titre</label><input id="title" type="text" formControlName="title" placeholder="Ex. Concert de printemps" class="w-full rounded-xl border border-night/15 bg-white px-4 py-2.5 text-sm text-night outline-none transition placeholder:text-slate-400 focus:border-[#2DD4BF] focus:ring-2 focus:ring-[#2DD4BF]/25 dark:border-white/15 dark:bg-[#0F172A]/70 dark:text-cream dark:placeholder:text-slate-500" />
+      @if (f.title.touched && f.title.errors) { <p class="mt-1.5 text-xs text-red-600 dark:text-red-300">@if (f.title.errors['required']) { Le titre est obligatoire. } @else if (f.title.errors['minlength']) { Minimum 5 caractères. } @else if (f.title.errors['maxlength']) { Maximum 80 caractères. } @else if (f.title.errors['blank']) { Le titre ne peut pas être vide. }</p> }
+    </div>
 
-      <!-- Catégorie -->
-      <div>
-        <label for="category" class="mb-1 block text-sm font-medium text-slate-200">Catégorie</label>
-        <select
-          id="category"
-          formControlName="category"
-          class="w-full rounded-xl border border-white/20 bg-[#0F172A] px-4 py-2 text-white outline-none focus:border-[#2DD4BF]"
-        >
-          <option value="" disabled>Choisir une catégorie</option>
-          @for (c of categories; track c) {
-            <option [value]="c">{{ c }}</option>
-          }
-        </select>
-        @if (f.category.touched && f.category.errors?.['required']) {
-          <p class="mt-1 text-xs text-red-300">Choisissez une catégorie.</p>
-        }
-      </div>
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2"><div><label for="category" class="mb-1.5 block text-sm font-medium text-night dark:text-slate-200">Catégorie</label><select id="category" formControlName="category" class="w-full rounded-xl border border-night/15 bg-white px-4 py-2.5 text-sm text-night outline-none transition focus:border-[#2DD4BF] focus:ring-2 focus:ring-[#2DD4BF]/25 dark:border-white/15 dark:bg-[#0F172A] dark:text-cream"><option value="" disabled>Choisir une catégorie</option>@for (c of categories; track c) { <option [value]="c">{{ c }}</option> }</select>@if (f.category.touched && f.category.errors?.['required']) { <p class="mt-1.5 text-xs text-red-600 dark:text-red-300">Choisissez une catégorie.</p> }</div>
+      <div><label for="date" class="mb-1.5 block text-sm font-medium text-night dark:text-slate-200">Date et heure</label><input id="date" type="datetime-local" formControlName="date" class="w-full rounded-xl border border-night/15 bg-white px-4 py-2.5 text-sm text-night outline-none transition focus:border-[#2DD4BF] focus:ring-2 focus:ring-[#2DD4BF]/25 dark:border-white/15 dark:bg-[#0F172A] dark:text-cream" />@if (f.date.touched && f.date.errors) { <p class="mt-1.5 text-xs text-red-600 dark:text-red-300">@if (f.date.errors['required']) { La date est obligatoire. } @else if (f.date.errors['pastDate']) { La date doit être dans le futur. }</p> }</div>
+    </div>
 
-      <!-- Date -->
-      <div>
-        <label for="date" class="mb-1 block text-sm font-medium text-slate-200">Date et heure</label>
-        <input
-          id="date"
-          type="datetime-local"
-          formControlName="date"
-          class="w-full rounded-xl border border-white/20 bg-[#0F172A]/60 px-4 py-2 text-white outline-none transition focus:border-[#2DD4BF]"
-        />
-        @if (f.date.touched && f.date.errors) {
-          <p class="mt-1 text-xs text-red-300">
-            @if (f.date.errors['required']) { La date est obligatoire. }
-            @else if (f.date.errors['pastDate']) { La date doit être dans le futur. }
-          </p>
-        }
-      </div>
+    <div><label for="location" class="mb-1.5 block text-sm font-medium text-night dark:text-slate-200">Lieu</label><input id="location" type="text" formControlName="location" placeholder="Ex. Parc municipal" class="w-full rounded-xl border border-night/15 bg-white px-4 py-2.5 text-sm text-night outline-none transition placeholder:text-slate-400 focus:border-[#2DD4BF] focus:ring-2 focus:ring-[#2DD4BF]/25 dark:border-white/15 dark:bg-[#0F172A]/70 dark:text-cream dark:placeholder:text-slate-500" />@if (f.location.touched && f.location.errors) { <p class="mt-1.5 text-xs text-red-600 dark:text-red-300">@if (f.location.errors['required']) { Le lieu est obligatoire. } @else if (f.location.errors['minlength']) { Minimum 3 caractères. }</p> }</div>
 
-      <!-- Lieu -->
-      <div>
-        <label for="location" class="mb-1 block text-sm font-medium text-slate-200">Lieu</label>
-        <input
-          id="location"
-          type="text"
-          formControlName="location"
-          placeholder="Ex : Parc Municipal"
-          class="w-full rounded-xl border border-white/20 bg-[#0F172A]/60 px-4 py-2 text-white outline-none transition focus:border-[#2DD4BF]"
-        />
-        @if (f.location.touched && f.location.errors) {
-          <p class="mt-1 text-xs text-red-300">
-            @if (f.location.errors['required']) { Le lieu est obligatoire. }
-            @else if (f.location.errors['minlength']) { Minimum 3 caractères. }
-          </p>
-        }
-      </div>
+    <div><label for="image" class="mb-1.5 block text-sm font-medium text-night dark:text-slate-200">Image (URL, facultatif)</label><input id="image" type="text" formControlName="image" placeholder="https://..." class="w-full rounded-xl border border-night/15 bg-white px-4 py-2.5 text-sm text-night outline-none transition placeholder:text-slate-400 focus:border-[#2DD4BF] focus:ring-2 focus:ring-[#2DD4BF]/25 dark:border-white/15 dark:bg-[#0F172A]/70 dark:text-cream dark:placeholder:text-slate-500" />@if (f.image.touched && f.image.errors?.['pattern']) { <p class="mt-1.5 text-xs text-red-600 dark:text-red-300">L’URL doit commencer par http:// ou https://</p> }</div>
 
-      <!-- Image -->
-      <div>
-        <label for="image" class="mb-1 block text-sm font-medium text-slate-200">Image (URL, optionnel)</label>
-        <input
-          id="image"
-          type="text"
-          formControlName="image"
-          placeholder="https://..."
-          class="w-full rounded-xl border border-white/20 bg-[#0F172A]/60 px-4 py-2 text-white outline-none transition focus:border-[#2DD4BF]"
-        />
-        @if (f.image.touched && f.image.errors?.['pattern']) {
-          <p class="mt-1 text-xs text-red-300">L'URL doit commencer par http:// ou https://</p>
-        }
-      </div>
+    <div><label for="description" class="mb-1.5 block text-sm font-medium text-night dark:text-slate-200">Description</label><textarea id="description" rows="4" formControlName="description" placeholder="Décrivez l’événement..." class="w-full resize-y rounded-xl border border-night/15 bg-white px-4 py-2.5 text-sm text-night outline-none transition placeholder:text-slate-400 focus:border-[#2DD4BF] focus:ring-2 focus:ring-[#2DD4BF]/25 dark:border-white/15 dark:bg-[#0F172A]/70 dark:text-cream dark:placeholder:text-slate-500"></textarea><div class="mt-1.5 flex items-start justify-between gap-4"><p class="text-xs text-red-600 dark:text-red-300">@if (f.description.touched && f.description.errors) { @if (f.description.errors['required']) { La description est obligatoire. } @else if (f.description.errors['minlength']) { Minimum 10 caractères. } @else if (f.description.errors['maxlength']) { Maximum 300 caractères. } @else if (f.description.errors['blank']) { La description ne peut pas être vide. } }</p><p class="shrink-0 text-xs text-slate-500 dark:text-slate-400">{{ f.description.value.length }}/300</p></div></div>
 
-      <!-- Description -->
-      <div>
-        <label for="description" class="mb-1 block text-sm font-medium text-slate-200">Description</label>
-        <textarea
-          id="description"
-          rows="4"
-          formControlName="description"
-          placeholder="Décrivez l'événement..."
-          class="w-full rounded-xl border border-white/20 bg-[#0F172A]/60 px-4 py-2 text-white outline-none transition focus:border-[#2DD4BF]"
-        ></textarea>
-        <div class="flex justify-between">
-          <p class="mt-1 text-xs text-red-300">
-            @if (f.description.touched && f.description.errors) {
-              @if (f.description.errors['required']) { La description est obligatoire. }
-              @else if (f.description.errors['minlength']) { Minimum 10 caractères. }
-              @else if (f.description.errors['maxlength']) { Maximum 300 caractères. }
-              @else if (f.description.errors['blank']) { La description ne peut pas être vide. }
-            }
-          </p>
-          <p class="mt-1 text-xs text-slate-400">{{ f.description.value.length }}/300</p>
-        </div>
-      </div>
-
-      @if (serverError()) {
-        <p class="rounded-xl bg-red-500/20 p-3 text-sm text-red-300">{{ serverError() }}</p>
-      }
-
-      <button
-        type="submit"
-        [disabled]="form.invalid || submitting()"
-        class="w-full rounded-xl bg-[#F59E0B] px-6 py-3 font-semibold text-[#0F172A] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
-      >
-        {{ submitting() ? 'Envoi...' : "Publier l'événement" }}
-      </button>
-    </form>
-  </div>
+    @if (serverError()) { <div class="flex items-center gap-2.5 rounded-xl border border-red-500/25 bg-red-500/10 p-3 text-sm text-red-700 dark:text-red-300" role="alert"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>{{ serverError() }}</span></div> }
+    <button type="submit" [disabled]="form.invalid || submitting()" class="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#F59E0B] px-5 py-2.5 text-sm font-semibold text-[#0F172A] transition duration-200 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] disabled:cursor-not-allowed disabled:opacity-45">{{ submitting() ? 'Envoi...' : 'Publier l’événement' }}</button>
+  </form>
 </section>

@@ -1,3 +1,7 @@
-﻿<span class="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold capitalize" [class]="classes()">
-  {{ icon() }} {{ severity() }}
+<span
+  class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium capitalize"
+  [class]="classes()"
+>
+  <span class="h-2 w-2 rounded-full" [class]="icon()" aria-hidden="true"></span>
+  <span>{{ severity() }}</span>
 </span>
