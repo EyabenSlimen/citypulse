@@ -6,4 +6,8 @@ export interface User {
   email: string;
   password: string;
   role: UserRole;
+  phone?: string;
+district?: string;
+birthDate?: string;
+notifs?: { alerts: boolean; events: boolean; shops: boolean };
 }
