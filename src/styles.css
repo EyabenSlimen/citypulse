@@ -29,3 +29,5 @@
     @apply w-full rounded-xl bg-turquoise py-3 font-semibold text-night transition hover:brightness-110;
   }
 }
+.input.ng-touched.ng-invalid { border: 1px solid #f87171; }
+.input.ng-touched.ng-valid { border: 1px solid #4ade80; }

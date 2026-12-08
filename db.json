@@ -116,7 +116,7 @@
       "date": "2026-12-05T19:30:00.000Z",
       "location": "Parc Municipal",
       "image": "https://picsum.photos/seed/jazzparc/600/400",
-      "participants": 85
+      "participants": 88
     },
     {
       "id": 3,
@@ -204,15 +204,6 @@
       "location": "Boulevard Voltaire",
       "severity": "faible",
       "createdAt": "2026-11-26T14:20:00.000Z"
-    },
-    {
-      "id": 6,
-      "title": "Verglas sur le pont de la Rivière",
-      "description": "Chaussée glissante ce matin. Roulez doucement.",
-      "type": "route",
-      "location": "Pont de la Rivière",
-      "severity": "moyenne",
-      "createdAt": "2026-11-28T05:50:00.000Z"
     }
   ],
   "users": [
@@ -229,6 +220,28 @@
       "email": "sophie@citypulse.fr",
       "password": "user123",
       "role": "user"
+    },
+    {
+      "name": "eee",
+      "email": "eya@gmail.com",
+      "password": "eeeeee",
+      "role": "user",
+      "id": 3
+    },
+    {
+      "email": "eya@gmail.com",
+      "phone": "90093009",
+      "birthDate": "2003-10-03",
+      "district": "Quartier Nord",
+      "password": "000000",
+      "notifs": {
+        "alerts": true,
+        "events": true,
+        "shops": false
+      },
+      "name": "eya bs",
+      "role": "user",
+      "id": 4
     }
   ]
 }
