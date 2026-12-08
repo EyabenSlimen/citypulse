@@ -3,6 +3,29 @@
 @tailwind utilities;
 
 @layer base {
-  body { @apply bg-cream text-night font-body transition-colors duration-500; }  .dark body { @apply bg-night text-cream; }
-  h1, h2, h3 { @apply font-title; }
+  body {
+    @apply bg-cream font-body text-night antialiased dark:bg-night dark:text-cream;
+    background-image:
+      radial-gradient(40rem 30rem at 5% -10%, rgb(45 212 191 / 0.25), transparent),
+      radial-gradient(35rem 28rem at 100% 5%, rgb(245 158 11 / 0.18), transparent);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-white/30 bg-white/50 shadow-lg shadow-night/5 backdrop-blur-xl dark:border-white/10 dark:bg-white/5;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-turquoise to-sunset bg-clip-text text-transparent;
+  }
+}
+@layer components {
+  .input {
+    @apply w-full rounded-xl border border-black/10 bg-white/60 px-4 py-2.5 outline-none transition
+      focus:border-turquoise focus:ring-2 focus:ring-turquoise/30 dark:border-white/10 dark:bg-white/5;
+  }
+  .btn {
+    @apply w-full rounded-xl bg-turquoise py-3 font-semibold text-night transition hover:brightness-110;
+  }
 }
