@@ -13,16 +13,25 @@
       </a>
     </div>
 
+    <app-search-bar
+      placeholder="Rechercher un signalement, un lieu..."
+      [categories]="severities"
+      [selectedCategory]="selectedSeverity()"
+      (searchChange)="searchTerm.set($event)"
+      (categoryChange)="selectedSeverity.set($event)"
+    />
+
     @if (loading()) {
       <p class="mt-8 text-[#2DD4BF]">Chargement...</p>
     } @else if (error()) {
       <p class="mt-8 rounded-xl bg-red-500/20 p-4 text-red-300">{{ error() }}</p>
     } @else {
-      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        @for (a of alerts(); track a.id) {
+      <p class="mt-6 text-sm text-slate-400">{{ filteredAlerts().length }} résultat(s)</p>
+      <div class="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        @for (a of filteredAlerts(); track a.id) {
           <app-alert-card [alert]="a" (remove)="onRemove($event)" />
         } @empty {
-          <p class="text-slate-300">Aucun signalement pour le moment. 🎉</p>
+          <p class="text-slate-300">Aucun signalement ne correspond à votre recherche.</p>
         }
       </div>
     }

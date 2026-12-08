@@ -1,0 +1,20 @@
+﻿<div class="mt-6 flex flex-wrap gap-3">
+  <input
+    type="search"
+    [placeholder]="placeholder()"
+    (input)="onSearch($event)"
+    class="min-w-[200px] flex-1 rounded-xl border border-white/20 bg-white/5 px-4 py-2 text-white outline-none backdrop-blur-md transition focus:border-[#2DD4BF]"
+  />
+
+  @if (categories().length > 0) {
+    <select
+      (change)="onCategory($event)"
+      class="rounded-xl border border-white/20 bg-[#0F172A] px-4 py-2 text-white outline-none focus:border-[#2DD4BF]"
+    >
+      <option value="" [selected]="selectedCategory() === ''">Toutes les catégories</option>
+      @for (c of categories(); track c) {
+        <option [value]="c" [selected]="selectedCategory() === c">{{ c }}</option>
+      }
+    </select>
+  }
+</div>
