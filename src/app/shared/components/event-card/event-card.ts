@@ -1,11 +1,11 @@
 import { Component, input, output } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Event } from '../../../models/event.model';
+import { EventDatePipe } from '../../pipes/event-date';
 
 @Component({
   selector: 'app-event-card',
-  imports: [DatePipe, RouterLink],
+  imports: [EventDatePipe, RouterLink],
   templateUrl: './event-card.html',
   styleUrl: './event-card.css',
 })

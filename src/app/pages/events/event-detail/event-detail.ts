@@ -1,13 +1,13 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { EventService } from '../../../core/services/event.service';
 import { Event } from '../../../models/event.model';
 import { EventParticipationService } from '../../../core/services/event-participation';
+import { EventDatePipe } from '../../../shared/pipes/event-date';
 
 @Component({
   selector: 'app-event-detail',
-  imports: [DatePipe, RouterLink],
+  imports: [EventDatePipe, RouterLink],
   templateUrl: './event-detail.html',
   styleUrl: './event-detail.css',
 })

@@ -35,7 +35,7 @@
           <rect x="3" y="4" width="18" height="18" rx="2" />
           <path d="M16 2v4M8 2v4M3 10h18" />
         </svg>
-        <dd>{{ event().date | date: 'dd/MM/yyyy HH:mm' }}</dd>
+        <dd>{{ event().date | eventDate }}</dd>
       </div>
 
       <div class="flex items-center gap-2">
