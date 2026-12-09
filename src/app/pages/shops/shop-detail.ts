@@ -3,10 +3,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, of, switchMap } from 'rxjs';
 import { ShopService } from '../../core/services/shop';
+import { FallbackImg } from '../../shared/directives/fallback-img';
 
 @Component({
   selector: 'app-shop-detail',
-  imports: [RouterLink],
+  imports: [RouterLink, FallbackImg],
   template: `
     <section class="mx-auto max-w-5xl px-4 py-8">
       <a routerLink="/shops" class="text-sm text-turquoise hover:underline">&larr; Retour aux commerces</a>
@@ -15,7 +16,7 @@ import { ShopService } from '../../core/services/shop';
         @let d = day()!;
         <article class="animate-fade-up mt-4 space-y-6">
           <div class="relative h-72 overflow-hidden rounded-3xl sm:h-96">
-            <img [src]="s.image" [alt]="s.name" class="h-full w-full object-cover" />
+            <img [src]="s.image" [alt]="s.name" appFallbackImg class="h-full w-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-transparent"></div>
             <div class="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4 p-6 text-cream">
               <div>

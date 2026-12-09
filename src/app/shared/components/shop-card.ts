@@ -3,15 +3,16 @@ import { RouterLink } from '@angular/router';
 import { Shop } from '../../models/shop';
 import { OpenStatusPipe } from '../pipes/open-status';
 import { StatusBadge } from './status-badge';
+import { FallbackImg } from '../../shared/directives/fallback-img';
 
 @Component({
   selector: 'app-shop-card',
-  imports: [RouterLink, StatusBadge, OpenStatusPipe],
+  imports: [RouterLink, StatusBadge, OpenStatusPipe, FallbackImg],
   template: `
     <a [routerLink]="['/shops', shop().id]"
        class="glass group block overflow-hidden transition duration-300 hover:-translate-y-2 hover:rotate-1 hover:shadow-2xl hover:shadow-turquoise/20">
       <div class="relative h-44 overflow-hidden">
-        <img [src]="shop().image" [alt]="shop().name" class="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+        <img [src]="shop().image" [alt]="shop().name" appFallbackImg class="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
         <span class="absolute left-3 top-3 -rotate-3 rounded-lg bg-sunset px-2.5 py-1 text-xs font-bold text-night shadow">
           {{ icons[shop().category] ?? '🏪' }} {{ shop().category }}
         </span>
